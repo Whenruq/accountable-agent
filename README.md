@@ -80,7 +80,11 @@ participant.
 
 Service + verification page built 3 Dec 2026. Five real queries are in
 the action log (aave, uniswap, lido, curve-dex, compound-v3) with
-verified answer hashes; their Register Data anchors were still pending
-at build time (the build session could not reach the testnet node).
-Run `node agent/anchor-pending.mjs` to finalize them, then commit the
-updated `agent/actions.jsonl` + `web/actions.json`.
+verified answer hashes, and all five Register Data anchors are
+finalized on testnet:
+
+- aave: [`701b66683fb3dc65f6e237b52723571fa1a28d3ef57678bc9c221c8c2eb16600`](https://ccdexplorer.io/testnet/transaction/701b66683fb3dc65f6e237b52723571fa1a28d3ef57678bc9c221c8c2eb16600)
+- uniswap: [`eeb6ee8b2ea6c6a202fa520a2394b18303a7ade0e763b2ac20279b059442b3a6`](https://ccdexplorer.io/testnet/transaction/eeb6ee8b2ea6c6a202fa520a2394b18303a7ade0e763b2ac20279b059442b3a6)
+- lido: [`e11f838662a154c442d83c765979101638958e32eb12dcba35c06963b2c61580`](https://ccdexplorer.io/testnet/transaction/e11f838662a154c442d83c765979101638958e32eb12dcba35c06963b2c61580)
+- curve-dex: [`5f41bf9650b3c5441ab09a9eccaace1f9c8ba9a6cd6d106454d3c325ecd2645e`](https://ccdexplorer.io/testnet/transaction/5f41bf9650b3c5441ab09a9eccaace1f9c8ba9a6cd6d106454d3c325ecd2645e)
+- compound-v3: [`df4f024ea4fd9874953b09acf96e5ed236bffab9f0f9536014b981aee614f0c8`](https://ccdexplorer.io/testnet/transaction/df4f024ea4fd9874953b09acf96e5ed236bffab9f0f9536014b981aee614f0c8)
