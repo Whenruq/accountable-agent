@@ -1,0 +1,71 @@
+{
+  "name": "Accountable Agent",
+  "description": "An accountable AI agent on Concordium testnet. It answers structured queries about DeFi protocols from the public, keyless DefiLlama API, and anchors the SHA-256 hash of every answer it serves on Concordium testnet with a Register Data transaction, so anyone can verify what the agent did.",
+  "url": "https://whenruq.github.io/accountable-agent/card/agent-card.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "defillama-protocol-query",
+      "name": "DeFi Protocol Query",
+      "description": "Answers structured queries about DeFi protocols (TVL, chains, categories, changes) from the public DefiLlama API and returns deterministic JSON answers.",
+      "tags": [
+        "defi",
+        "data",
+        "defillama",
+        "query"
+      ]
+    },
+    {
+      "id": "answer-anchoring",
+      "name": "Answer Anchoring",
+      "description": "Computes the SHA-256 hash of every served answer and anchors it on Concordium testnet via a Register Data transaction, producing a public, verifiable audit trail of the agent's actions.",
+      "tags": [
+        "accountability",
+        "audit-trail",
+        "concordium",
+        "sha-256"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": null,
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4aik1bU699hqxNA3LoJvuLFsG7Ht6RE2KKXuvW65VCHvxez5rT"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4aik1bU699hqxNA3LoJvuLFsG7Ht6RE2KKXuvW65VCHvxez5rT",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/4aik1bU699hqxNA3LoJvuLFsG7Ht6RE2KKXuvW65VCHvxez5rT",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "documentationUrl": "https://github.com/Whenruq/accountable-agent"
+}
