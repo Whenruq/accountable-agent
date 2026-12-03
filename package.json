@@ -1,0 +1,15 @@
+{
+  "name": "accountable-agent",
+  "version": "1.0.0",
+  "description": "An accountable AI agent on Concordium testnet, built for the Concordium Trusted Agents Hackathon (Encode Club).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0"
+  }
+}
