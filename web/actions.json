@@ -50,10 +50,10 @@
     },
     "answerSha256": "b1aec0f64075a512d591c162391c711f722488440c5422ddbf7f14d34f75aea2",
     "anchorData": "accountable-agent/sha256/b1aec0f64075a512d591c162391c711f722488440c5422ddbf7f14d34f75aea2",
-    "anchorStatus": "pending",
-    "txHash": null,
-    "explorerUrl": null,
-    "anchorError": "fetch failed"
+    "anchorStatus": "finalized",
+    "txHash": "701b66683fb3dc65f6e237b52723571fa1a28d3ef57678bc9c221c8c2eb16600",
+    "explorerUrl": "https://ccdexplorer.io/testnet/transaction/701b66683fb3dc65f6e237b52723571fa1a28d3ef57678bc9c221c8c2eb16600",
+    "anchorError": null
   },
   {
     "timestamp": "2026-12-03T12:58:44.346Z",
@@ -131,10 +131,10 @@
     },
     "answerSha256": "97ac96d3ff4d05cf262f1b359d73e748cb789111d7754ae139201bf8783fad10",
     "anchorData": "accountable-agent/sha256/97ac96d3ff4d05cf262f1b359d73e748cb789111d7754ae139201bf8783fad10",
-    "anchorStatus": "pending",
-    "txHash": null,
-    "explorerUrl": null,
-    "anchorError": "fetch failed"
+    "anchorStatus": "finalized",
+    "txHash": "eeb6ee8b2ea6c6a202fa520a2394b18303a7ade0e763b2ac20279b059442b3a6",
+    "explorerUrl": "https://ccdexplorer.io/testnet/transaction/eeb6ee8b2ea6c6a202fa520a2394b18303a7ade0e763b2ac20279b059442b3a6",
+    "anchorError": null
   },
   {
     "timestamp": "2026-12-03T12:58:45.459Z",
@@ -169,10 +169,10 @@
     },
     "answerSha256": "04ff340dbf4fac47a5420282f3857fb58a60dbd3aff6efce22b14505c2ded236",
     "anchorData": "accountable-agent/sha256/04ff340dbf4fac47a5420282f3857fb58a60dbd3aff6efce22b14505c2ded236",
-    "anchorStatus": "pending",
-    "txHash": null,
-    "explorerUrl": null,
-    "anchorError": "fetch failed"
+    "anchorStatus": "finalized",
+    "txHash": "e11f838662a154c442d83c765979101638958e32eb12dcba35c06963b2c61580",
+    "explorerUrl": "https://ccdexplorer.io/testnet/transaction/e11f838662a154c442d83c765979101638958e32eb12dcba35c06963b2c61580",
+    "anchorError": null
   },
   {
     "timestamp": "2026-12-03T12:59:04.228Z",
@@ -234,10 +234,10 @@
     },
     "answerSha256": "95eccfaed6d7cdc7ac13d3f5f4354d43e9eb59e1c309912cf0d05e7d8d853f02",
     "anchorData": "accountable-agent/sha256/95eccfaed6d7cdc7ac13d3f5f4354d43e9eb59e1c309912cf0d05e7d8d853f02",
-    "anchorStatus": "pending",
-    "txHash": null,
-    "explorerUrl": null,
-    "anchorError": "fetch failed"
+    "anchorStatus": "finalized",
+    "txHash": "5f41bf9650b3c5441ab09a9eccaace1f9c8ba9a6cd6d106454d3c325ecd2645e",
+    "explorerUrl": "https://ccdexplorer.io/testnet/transaction/5f41bf9650b3c5441ab09a9eccaace1f9c8ba9a6cd6d106454d3c325ecd2645e",
+    "anchorError": null
   },
   {
     "timestamp": "2026-12-03T12:59:20.786Z",
@@ -277,9 +277,9 @@
     },
     "answerSha256": "ecd5af3a61b5a8c6727867d06e0752bcc4d1e8ea807e233012be7ede0e74b007",
     "anchorData": "accountable-agent/sha256/ecd5af3a61b5a8c6727867d06e0752bcc4d1e8ea807e233012be7ede0e74b007",
-    "anchorStatus": "pending",
-    "txHash": null,
-    "explorerUrl": null,
-    "anchorError": "fetch failed"
+    "anchorStatus": "finalized",
+    "txHash": "df4f024ea4fd9874953b09acf96e5ed236bffab9f0f9536014b981aee614f0c8",
+    "explorerUrl": "https://ccdexplorer.io/testnet/transaction/df4f024ea4fd9874953b09acf96e5ed236bffab9f0f9536014b981aee614f0c8",
+    "anchorError": null
   }
 ]
