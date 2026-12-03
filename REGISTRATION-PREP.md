@@ -1,10 +1,16 @@
 # Registration prep — Agent Registry (testnet)
 
-Status as of 4 Dec 2026 (day-2 preparation, local only). Nothing here has
-been sent on-chain. The MCP calls below are prepared but not executed:
-POST requests to the MCP endpoint were not permitted in the background
-session that prepared this file, so card generation and payload building
-are carried forward to an interactive session.
+Status: EXECUTED 3 Dec 2026 (approved by Yusron). Repo pushed public,
+GitHub Pages enabled, card generated via MCP `build_agent_card` and
+hosted byte-exact, `register` transaction signed and finalized,
+`verify_agent_card` returned match true.
+
+Result:
+- token_id: 1695 (CIS-8004 testnet `<12802,0>`, status Active)
+- registration tx: `4d19c4cee8c62876f58d8d676e566d1fae9399c92865399c4f64f41c62dfb7b5`
+- card: https://whenruq.github.io/accountable-agent/card/agent-card.json
+- metadata_hash (SHA-256 of card bytes):
+  `3a8fbba9d3d1e99e61d3167384e67049e929e8ea70546e93c46066d04a279966`
 
 ## Known values (public, verified day 1)
 

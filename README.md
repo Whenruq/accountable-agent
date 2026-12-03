@@ -22,8 +22,18 @@ stored on-chain.
 
 ## Status
 
-Day 1 scaffold (3 Dec 2026). Day 2 (4 Dec 2026): Agent Card inputs
-drafted in `card/agent-card.draft.json` and registration steps prepared
-in `REGISTRATION-PREP.md`; card generation via MCP and on-chain
-registration are pending approval. Testnet only; test CCD from the
-faucet. No real funds, no mainnet.
+Registered on Concordium testnet (3 Dec 2026):
+
+- Agent Registry (CIS-8004 `<12802,0>`): **token_id 1695**, status Active
+- Owner account: `4aik1bU699hqxNA3LoJvuLFsG7Ht6RE2KKXuvW65VCHvxez5rT`
+- Registration tx:
+  [`4d19c4cee8c62876f58d8d676e566d1fae9399c92865399c4f64f41c62dfb7b5`](https://ccdexplorer.io/testnet/transaction/4d19c4cee8c62876f58d8d676e566d1fae9399c92865399c4f64f41c62dfb7b5)
+- Agent Card: https://whenruq.github.io/accountable-agent/card/agent-card.json
+  (SHA-256 `3a8fbba9d3d1e99e61d3167384e67049e929e8ea70546e93c46066d04a279966`,
+  verified on-chain via the Agent Registry MCP `verify_agent_card`:
+  match true)
+
+Testnet only; test CCD from the faucet. No real funds, no mainnet. The
+testnet identity is issued without document verification, so the badge
+on testnet rests on a test identity, same as for every testnet
+participant.
