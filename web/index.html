@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accountable Agent — Verification</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; margin: 0; padding: 24px; line-height: 1.5; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  h2 { font-size: 1.15rem; margin-top: 32px; border-bottom: 1px solid #30363d; padding-bottom: 6px; }
+  .sub { color: #8b949e; margin-top: 0; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.82rem; word-break: break-all; }
+  .ok { color: #3fb950; font-weight: 600; }
+  .warn { color: #d29922; font-weight: 600; }
+  .bad { color: #f85149; font-weight: 600; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; border: 1px solid #30363d; }
+  .badge.finalized { color: #3fb950; border-color: #3fb950; }
+  .badge.pending { color: #d29922; border-color: #d29922; }
+  a { color: #58a6ff; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  details { margin-top: 8px; }
+  pre { background: #0d1117; border: 1px solid #21262d; border-radius: 6px; padding: 10px; overflow-x: auto; font-size: 0.78rem; }
+  .skill { border-left: 3px solid #58a6ff; padding-left: 10px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Accountable Agent</h1>
+  <p class="sub">Public verification page — Concordium testnet. Every answer this agent serves is hashed
+  (SHA-256 over a canonical JSON serialization) and the hash is anchored on-chain with a Register Data
+  transaction, so anyone can check what the agent did.</p>
+
+  <h2>1. Agent Card integrity</h2>
+  <div class="card" id="card-box">Loading agent card…</div>
+
+  <h2>2. Registration status (CIS-8004)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Registry contract</th><td class="mono">CIS-8004 &lt;12802,0&gt; (Concordium testnet)</td></tr>
+      <tr><th>Token ID</th><td class="mono">1695</td></tr>
+      <tr><th>Status</th><td>Active</td></tr>
+      <tr><th>Owner / agent wallet</th><td class="mono">4aik1bU699hqxNA3LoJvuLFsG7Ht6RE2KKXuvW65VCHvxez5rT</td></tr>
+      <tr><th>Card SHA-256 (on-chain)</th><td class="mono" id="onchain-hash">3a8fbba9d3d1e99e61d3167384e67049e929e8ea70546e93c46066d04a279966</td></tr>
+      <tr><th>Card SHA-256 (this page, recomputed)</th><td class="mono" id="page-hash">computing…</td></tr>
+      <tr><th>Match</th><td id="hash-match">…</td></tr>
+      <tr><th>Registration transaction</th><td><a href="https://ccdexplorer.io/testnet/transaction/4d19c4cee8c62876f58d8d676e566d1fae9399c92865399c4f64f41c62dfb7b5">4d19c4ce…dfb7b5 on CCDExplorer</a></td></tr>
+    </table>
+  </div>
+
+  <h2>3. Action log — served answers and their on-chain anchors</h2>
+  <div id="actions">Loading actions…</div>
+
+  <h2>4. How to verify</h2>
+  <div class="card">
+    <ol>
+      <li><strong>Card:</strong> fetch <a href="../card/agent-card.json">the Agent Card</a>, compute SHA-256 of its raw bytes,
+      and compare with the on-chain hash above (this page does it live in your browser). The Agent Registry MCP
+      <code>verify_agent_card</code> tool returns the same check against the registry contract.</li>
+      <li><strong>Answers:</strong> each answer below is shown in full. Serialize it canonically (JSON with object keys
+      sorted recursively, no whitespace) and SHA-256 the UTF-8 bytes — this page recomputes it live and compares
+      with the logged hash.</li>
+      <li><strong>Anchors:</strong> for finalized actions, open the CCDExplorer link: the Register Data transaction's
+      data is <code>accountable-agent/sha256/&lt;answer hash&gt;</code>, sent by the agent wallet above.</li>
+    </ol>
+    <p class="sub">Note on identity: this is a testnet build. The owner identity was issued by the
+    "Concordium testnet IP" without document verification, as is standard for Concordium testnet.
+    The production path (real identity via an identity provider, Verified by Concordium badge, mainnet)
+    is described in the <a href="https://github.com/Whenruq/accountable-agent">repository README</a>.</p>
+  </div>
+</main>
+
+<script>
+const ONCHAIN_CARD_HASH = '3a8fbba9d3d1e99e61d3167384e67049e929e8ea70546e93c46066d04a279966';
+
+function canonicalStringify(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return '[' + value.map(canonicalStringify).join(',') + ']';
+  const keys = Object.keys(value).sort();
+  return '{' + keys.map(k => JSON.stringify(k) + ':' + canonicalStringify(value[k])).join(',') + '}';
+}
+
+async function sha256Hex(bytes) {
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadCard() {
+  const box = document.getElementById('card-box');
+  try {
+    const res = await fetch('../card/agent-card.json');
+    const buf = await res.arrayBuffer();
+    const pageHash = await sha256Hex(buf);
+    document.getElementById('page-hash').textContent = pageHash;
+    const match = pageHash === ONCHAIN_CARD_HASH;
+    document.getElementById('hash-match').innerHTML = match
+      ? '<span class="ok">✓ match</span>'
+      : '<span class="bad">✗ MISMATCH</span>';
+    const card = JSON.parse(new TextDecoder().decode(buf));
+    const skills = (card.skills || []).map(s =>
+      `<div class="skill"><strong>${esc(s.name)}</strong> <span class="mono">(${esc(s.id)})</span><br>${esc(s.description)}</div>`
+    ).join('');
+    box.innerHTML = `
+      <p style="margin-top:0"><strong>${esc(card.name)}</strong> — version ${esc(card.version)}</p>
+      <p>${esc(card.description)}</p>
+      ${skills}
+      <p class="sub">Card URL: <a href="../card/agent-card.json">../card/agent-card.json</a> ·
+      Docs: <a href="${esc(card.documentationUrl || '#')}">${esc(card.documentationUrl || '')}</a></p>`;
+  } catch (e) {
+    box.innerHTML = '<span class="bad">Failed to load agent card: ' + esc(e.message) + '</span>';
+  }
+}
+
+async function loadActions() {
+  const box = document.getElementById('actions');
+  try {
+    const res = await fetch('actions.json');
+    const actions = await res.json();
+    if (!actions.length) { box.innerHTML = '<div class="card">No actions logged yet.</div>'; return; }
+    const parts = [];
+    for (const a of [...actions].reverse()) {
+      const recomputed = await sha256Hex(new TextEncoder().encode(canonicalStringify(a.answer)));
+      const hashOk = recomputed === a.answerSha256;
+      const r = a.answer.result || {};
+      const anchor = a.anchorStatus === 'finalized' && a.txHash
+        ? `<span class="badge finalized">anchored</span> <a href="${esc(a.explorerUrl)}">tx ${esc(a.txHash.slice(0, 12))}… on CCDExplorer</a>`
+        : `<span class="badge pending">anchor pending</span> <span class="sub">Register Data tx not yet finalized</span>`;
+      parts.push(`<div class="card">
+        <p style="margin-top:0"><strong>${esc(r.name || a.query.slug)}</strong> (${esc(r.symbol || '')}) —
+        TVL $${Number(r.latestTvlUsd || 0).toLocaleString('en-US')} · 7d ${r.change7dPct}% ·
+        ${esc((r.chains || []).length)} chains</p>
+        <table>
+          <tr><th>Served at</th><td>${esc(a.timestamp)}</td></tr>
+          <tr><th>Query</th><td class="mono">${esc(a.query.type)} / ${esc(a.query.slug)} — ${esc(a.answer.source)}</td></tr>
+          <tr><th>Answer SHA-256</th><td class="mono">${esc(a.answerSha256)}</td></tr>
+          <tr><th>Recomputed here</th><td>${hashOk ? '<span class="ok">✓ match</span>' : '<span class="bad">✗ MISMATCH</span>'}</td></tr>
+          <tr><th>Anchor</th><td>${anchor}</td></tr>
+          <tr><th>Anchor data</th><td class="mono">${esc(a.anchorData)}</td></tr>
+        </table>
+        <details><summary>Full answer JSON</summary><pre>${esc(JSON.stringify(a.answer, null, 2))}</pre></details>
+      </div>`);
+    }
+    box.innerHTML = parts.join('');
+  } catch (e) {
+    box.innerHTML = '<div class="card"><span class="bad">Failed to load actions: ' + esc(e.message) + '</span></div>';
+  }
+}
+
+loadCard();
+loadActions();
+</script>
+</body>
+</html>

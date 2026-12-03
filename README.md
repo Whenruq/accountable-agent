@@ -20,6 +20,46 @@ stored on-chain.
 - `web/` — static verification page: agent card, registry status,
   action log with CCDExplorer links.
 
+## How it works
+
+1. **Query** — `GET /query?protocol=<slug>` (or the CLI) fetches protocol
+   data from the public, keyless DefiLlama API
+   (`https://api.llama.fi/protocol/<slug>`).
+2. **Deterministic answer** — the agent extracts a fixed set of fields
+   (name, symbol, category, chains, latest TVL, 7-day TVL change,
+   market cap) and serializes the answer canonically (JSON, object keys
+   sorted recursively, no whitespace).
+3. **Hash** — SHA-256 over the canonical answer bytes.
+4. **Anchor** — a Register Data transaction on Concordium testnet with
+   data `accountable-agent/sha256/<hash>`, sent by the agent wallet.
+5. **Log** — every action is appended to `agent/actions.jsonl` and
+   exported to `web/actions.json` for the verification page.
+
+## Run it
+
+```bash
+npm install
+node agent/service.mjs            # HTTP service on :8787
+curl "http://localhost:8787/query?protocol=aave"
+curl "http://localhost:8787/actions"
+
+node agent/run-query.mjs uniswap  # one-shot CLI
+node agent/anchor-pending.mjs     # anchor any logged-but-unanchored answers
+```
+
+The wallet seed is read from `ACCOUNTABLE_AGENT_WALLET_DIR`
+(default `~/workspace/concordium/.wallet/`, file `seed.hex`, mode 600).
+It is never committed and never printed.
+
+## Verify it yourself
+
+- Verification page: https://whenruq.github.io/accountable-agent/web/
+  (recomputes the Agent Card hash and every answer hash in your browser)
+- Agent Card bytes: `curl -s https://whenruq.github.io/accountable-agent/card/agent-card.json | sha256sum`
+  must equal the on-chain hash below.
+- Each finalized action links to its Register Data transaction on
+  CCDExplorer; the transaction data is `accountable-agent/sha256/<hash>`.
+
 ## Status
 
 Registered on Concordium testnet (3 Dec 2026):

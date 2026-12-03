@@ -10,6 +10,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@concordium/web-sdk": "^12.1.0"
+    "@concordium/web-sdk": "9.2.0"
   }
 }
