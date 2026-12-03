@@ -22,5 +22,8 @@ stored on-chain.
 
 ## Status
 
-Day 1 scaffold (3 Dec 2026). Testnet only; test CCD from the faucet.
-No real funds, no mainnet.
+Day 1 scaffold (3 Dec 2026). Day 2 (4 Dec 2026): Agent Card inputs
+drafted in `card/agent-card.draft.json` and registration steps prepared
+in `REGISTRATION-PREP.md`; card generation via MCP and on-chain
+registration are pending approval. Testnet only; test CCD from the
+faucet. No real funds, no mainnet.
