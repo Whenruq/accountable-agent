@@ -68,16 +68,24 @@ export function buildAnswer(slug, url, data) {
       change7dPct = round2(((last.totalLiquidityUSD - prev.totalLiquidityUSD) / prev.totalLiquidityUSD) * 100);
     }
   }
-  const chains =
+  const rawChains =
     Array.isArray(data.chains) && data.chains.length > 0
-      ? [...data.chains].sort()
-      : Object.keys(data.currentChainTvls || {}).sort();
+      ? data.chains
+      : Object.keys(data.currentChainTvls || {});
+  // currentChainTvls mixes in accounting buckets ("Ethereum-borrowed",
+  // "borrowed", "staking", ...); keep only real chain names.
+  const chains = rawChains
+    .filter(
+      (c) =>
+        !['borrowed', 'staking', 'pool2'].includes(c) &&
+        !['-borrowed', '-staking', '-pool2'].some((s) => c.endsWith(s))
+    )
+    .sort();
   return {
     agent: AGENT_NAME,
     agentTokenId: AGENT_TOKEN_ID,
     query: { type: 'protocol', slug },
     source: url,
-    fetchedAt: new Date().toISOString(),
     result: {
       name: data.name ?? null,
       symbol: data.symbol ?? null,
@@ -131,7 +139,7 @@ export async function anchorHash(answerSha256) {
   const signature = await sdk.signTransaction(transaction, getSigner());
   const txHash = await client.sendAccountTransaction(transaction, signature);
   const hashHex = txHash.toString();
-  await client.waitForTransactionFinalization(txHash, 5000);
+  await client.waitForTransactionFinalization(txHash, 180_000);
   return { txHash: hashHex, explorerUrl: EXPLORER_TX(hashHex), data: dataString };
 }
 

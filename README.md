@@ -78,9 +78,9 @@ testnet identity is issued without document verification, so the badge
 on testnet rests on a test identity, same as for every testnet
 participant.
 
-Service + verification page built 3 Dec 2026. Four real queries are in
-the action log (aave, uniswap, lido, curve-dex) with verified answer
-hashes; their Register Data anchors were still pending at build time
-(the build session could not reach the testnet node). Run
-`node agent/anchor-pending.mjs` to finalize them, then commit the
+Service + verification page built 3 Dec 2026. Five real queries are in
+the action log (aave, uniswap, lido, curve-dex, compound-v3) with
+verified answer hashes; their Register Data anchors were still pending
+at build time (the build session could not reach the testnet node).
+Run `node agent/anchor-pending.mjs` to finalize them, then commit the
 updated `agent/actions.jsonl` + `web/actions.json`.
